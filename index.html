@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jalwa Connect - Social Network</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <i class="fas fa-bolt"></i>
+        <span>Jalwa<span class="brand-accent">Connect</span></span>
+      </div>
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="navSearch" placeholder="Search people, posts..." />
+      </div>
+    </div>
+    <div class="nav-center">
+      <button class="nav-icon-btn active" data-tab="feed" title="Feed"><i class="fas fa-home"></i></button>
+      <button class="nav-icon-btn" data-tab="friends" title="Friends"><i class="fas fa-user-friends"></i><span class="badge" id="friendBadge">3</span></button>
+      <button class="nav-icon-btn" data-tab="messages" title="Messages"><i class="fas fa-comments"></i><span class="badge">2</span></button>
+      <button class="nav-icon-btn" data-tab="explore" title="Explore"><i class="fas fa-compass"></i></button>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="notifBtn" title="Notifications"><i class="fas fa-bell"></i><span class="badge" id="notifBadge">5</span></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings"><i class="fas fa-cog"></i></button>
+      <div class="nav-profile" id="navProfileBtn">
+        <div class="avatar av-md grad-purple">JJ</div>
+        <span>Jalwa Javed</span>
+        <i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted)"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- NOTIFICATION DROPDOWN -->
+  <div class="notif-dropdown" id="notifDropdown">
+    <div class="notif-header">
+      <h4>Notifications</h4>
+      <button id="markAllRead">Mark all read</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="profile-card">
+        <div class="cover-photo"></div>
+        <div class="profile-body">
+          <div class="avatar av-lg grad-purple">JJ</div>
+          <h3>Jalwa Javed</h3>
+          <p class="handle">@jalwajaved</p>
+          <p class="bio">Full Stack Developer 🚀 | Tech Enthusiast | Building cool things ⚡</p>
+          <div class="stats-row">
+            <div class="stat"><span class="stat-num">247</span><span class="stat-label">Posts</span></div>
+            <div class="stat"><span class="stat-num">1.2K</span><span class="stat-label">Friends</span></div>
+            <div class="stat"><span class="stat-num">3.8K</span><span class="stat-label">Followers</span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a href="#" class="side-link active" data-tab="feed"><i class="fas fa-home"></i>Feed</a>
+        <a href="#" class="side-link" data-tab="profile"><i class="fas fa-user"></i>Profile</a>
+        <a href="#" class="side-link" data-tab="friends"><i class="fas fa-user-friends"></i>Friends <span class="chip">3</span></a>
+        <a href="#" class="side-link" data-tab="messages"><i class="fas fa-comments"></i>Messages</a>
+        <a href="#" class="side-link" data-tab="explore"><i class="fas fa-compass"></i>Explore</a>
+        <a href="#" class="side-link" data-tab="photos"><i class="fas fa-images"></i>Photos</a>
+        <a href="#" class="side-link" data-tab="groups"><i class="fas fa-layer-group"></i>Groups</a>
+      </nav>
+      <div class="trending-topics">
+        <h4>Trending Topics</h4>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER FEED -->
+    <main class="center-feed">
+
+      <!-- Feed Tab -->
+      <div class="tab-content active" id="tab-feed">
+        <!-- Create Post -->
+        <div class="create-post-card">
+          <div class="cp-top">
+            <div class="avatar av-md grad-purple">JJ</div>
+            <div class="cp-input" id="openPostModal" tabindex="0">What's on your mind, Jalwa?</div>
+          </div>
+          <div class="cp-actions">
+            <button class="cp-action-btn" id="openPhotoPost"><i class="fas fa-image" style="color:#22c55e"></i>Photo</button>
+            <button class="cp-action-btn" id="openVideoPost"><i class="fas fa-video" style="color:#ef4444"></i>Video</button>
+            <button class="cp-action-btn" id="openFeeling"><i class="fas fa-smile" style="color:#f59e0b"></i>Feeling</button>
+            <button class="cp-action-btn" id="openLivePost"><i class="fas fa-broadcast-tower" style="color:#8b5cf6"></i>Live</button>
+          </div>
+        </div>
+
+        <!-- Stories -->
+        <div class="stories-row">
+          <div class="story add-story" id="addStoryBtn">
+            <div class="story-add-icon"><i class="fas fa-plus"></i></div>
+            <span>Add Story</span>
+          </div>
+          <div class="stories-list" id="storiesList"></div>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="postsFeed"></div>
+
+        <!-- Live Indicator -->
+        <div class="live-banner" id="liveBanner" style="display:none">
+          <div class="live-dot"></div>
+          <span>🔴 <strong>Alex Johnson</strong> is now live — <em>"Building React Apps in 2025"</em></span>
+          <button class="live-join-btn">Join Live</button>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div class="tab-content" id="tab-profile">
+        <div class="profile-page">
+          <div class="profile-cover"></div>
+          <div class="profile-header">
+            <div class="avatar av-xl grad-purple">JJ</div>
+            <div class="profile-header-info">
+              <h2>Jalwa Javed</h2>
+              <p>@jalwajaved • Full Stack Developer 🚀</p>
+              <div class="profile-header-btns">
+                <button class="btn-primary" id="editProfileBtn"><i class="fas fa-edit"></i> Edit Profile</button>
+                <button class="btn-secondary"><i class="fas fa-share-alt"></i> Share Profile</button>
+              </div>
+            </div>
+          </div>
+          <div class="profile-content">
+            <div class="profile-about">
+              <h3>About</h3>
+              <div class="about-item"><i class="fas fa-briefcase"></i> Software Engineer at TechCorp</div>
+              <div class="about-item"><i class="fas fa-graduation-cap"></i> Computer Science, MIT</div>
+              <div class="about-item"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</div>
+              <div class="about-item"><i class="fas fa-calendar"></i> Joined January 2022</div>
+              <div class="about-item"><i class="fas fa-link"></i> <a href="#" style="color:var(--accent)">jalwajaved.dev</a></div>
+            </div>
+            <div class="profile-posts">
+              <h3>Posts</h3>
+              <div id="profilePosts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friends Tab -->
+      <div class="tab-content" id="tab-friends">
+        <div class="friends-page">
+          <div class="section-tabs">
+            <button class="s-tab active" data-stab="requests">Requests <span class="chip">3</span></button>
+            <button class="s-tab" data-stab="suggestions">Suggestions</button>
+            <button class="s-tab" data-stab="all-friends">All Friends</button>
+          </div>
+          <div class="stab-content active" id="stab-requests">
+            <div class="friends-grid" id="friendRequests"></div>
+          </div>
+          <div class="stab-content" id="stab-suggestions">
+            <div class="friends-grid" id="friendSuggestions"></div>
+          </div>
+          <div class="stab-content" id="stab-all-friends">
+            <div class="friends-grid" id="allFriends"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Tab -->
+      <div class="tab-content" id="tab-messages">
+        <div class="messages-page">
+          <div class="messages-sidebar">
+            <div class="msg-header">
+              <h3>Messages</h3>
+              <button class="icon-btn" id="newMsgBtn"><i class="fas fa-edit"></i></button>
+            </div>
+            <div class="msg-search">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search messages..." />
+            </div>
+            <div class="conversations" id="convList"></div>
+          </div>
+          <div class="chat-window" id="chatWindow">
+            <div class="chat-placeholder">
+              <i class="fas fa-comments"></i>
+              <p>Select a conversation to start chatting</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore Tab -->
+      <div class="tab-content" id="tab-explore">
+        <div class="explore-page">
+          <h2>Explore</h2>
+          <div class="explore-grid" id="exploreGrid"></div>
+        </div>
+      </div>
+
+      <!-- Photos Tab -->
+      <div class="tab-content" id="tab-photos">
+        <h2 style="margin-bottom:16px">Photos</h2>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+
+      <!-- Groups Tab -->
+      <div class="tab-content" id="tab-groups">
+        <h2 style="margin-bottom:16px">Groups</h2>
+        <div class="groups-grid" id="groupsGrid"></div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <!-- Online Friends -->
+      <div class="sidebar-widget">
+        <div class="widget-header">
+          <h4>Online Now</h4>
+          <span class="online-count" id="onlineCount">0 online</span>
+        </div>
+        <div id="onlineFriendsList"></div>
+      </div>
+      <!-- Suggested Friends -->
+      <div class="sidebar-widget">
+        <h4 style="margin-bottom:12px">People You May Know</h4>
+        <div id="suggestedMini"></div>
+      </div>
+      <!-- Upcoming Events -->
+      <div class="sidebar-widget">
+        <h4 style="margin-bottom:12px">Upcoming Events</h4>
+        <div id="eventsList"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- CREATE POST MODAL -->
+  <div class="modal-overlay" id="postModal">
+    <div class="modal post-modal">
+      <div class="modal-head">
+        <h3>Create Post</h3>
+        <button class="modal-close" id="closePostModal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-author">
+        <div class="avatar av-md grad-purple">JJ</div>
+        <div>
+          <strong>Jalwa Javed</strong>
+          <div class="privacy-select">
+            <select id="privacySelect">
+              <option value="public">🌍 Public</option>
+              <option value="friends">👥 Friends</option>
+              <option value="only-me">🔒 Only Me</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <textarea id="postContent" placeholder="What's on your mind, Jalwa?"></textarea>
+      <div class="post-media-preview" id="postMediaPreview"></div>
+      <div class="post-options">
+        <span style="font-size:13px;color:var(--text-secondary);">Add to your post:</span>
+        <div class="post-option-btns">
+          <button class="po-btn" title="Photo/Video"><i class="fas fa-image" style="color:#22c55e"></i></button>
+          <button class="po-btn" title="Feeling"><i class="fas fa-smile" style="color:#f59e0b"></i></button>
+          <button class="po-btn" title="Location"><i class="fas fa-map-marker-alt" style="color:#ef4444"></i></button>
+          <button class="po-btn" title="Tag people"><i class="fas fa-user-tag" style="color:#3b82f6"></i></button>
+          <button class="po-btn" title="GIF"><i class="fas fa-film" style="color:#8b5cf6"></i></button>
+        </div>
+      </div>
+      <div class="feeling-picker" id="feelingPicker" style="display:none">
+        <div class="feeling-grid" id="feelingGrid"></div>
+      </div>
+      <button class="btn-post-submit" id="submitPost">Post</button>
+    </div>
+  </div>
+
+  <!-- PROFILE EDIT MODAL -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal edit-modal">
+      <div class="modal-head">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" id="closeEditModal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="edit-form">
+        <label>Name</label>
+        <input type="text" value="Jalwa Javed" />
+        <label>Bio</label>
+        <textarea>Full Stack Developer 🚀 | Tech Enthusiast | Building cool things ⚡</textarea>
+        <label>Location</label>
+        <input type="text" value="San Francisco, CA" />
+        <label>Website</label>
+        <input type="text" value="jalwajaved.dev" />
+        <label>Work</label>
+        <input type="text" value="Software Engineer at TechCorp" />
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+        <button class="btn-secondary" id="cancelEdit">Cancel</button>
+        <button class="btn-primary" id="saveProfile">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE VIEWER -->
+  <div class="modal-overlay" id="imageViewer">
+    <div class="img-viewer-inner">
+      <button class="modal-close img-close" id="closeImageViewer"><i class="fas fa-times"></i></button>
+      <div class="img-display" id="imgDisplay"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- REAL-TIME INDICATOR -->
+  <div class="realtime-indicator" id="realtimeIndicator">
+    <span class="rt-dot"></span>
+    <span>Live updates active</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
